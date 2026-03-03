@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechPulse – Honest Gadget Reviews & Picks</title>
+  <meta name="description" content="Expert tech reviews, honest gadget comparisons, and curated product picks for every budget."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f; --surface: #13131a; --border: #1e1e2e;
+      --accent: #00e5ff; --accent2: #ff4d6d;
+      --text: #e8e8f0; --muted: #7070a0; --card: #0f0f18;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 999; opacity: 0.4;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5vw; display: flex; align-items: center; justify-content: space-between; height: 60px;
+    }
+    .logo { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 1.1rem; color: var(--accent); letter-spacing: -0.5px; }
+    .logo span { color: var(--accent2); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    nav ul a:hover { color: var(--accent); }
+    .nav-cta { background: var(--accent); color: #000 !important; padding: 6px 16px; border-radius: 4px; font-weight: 700 !important; }
+    .hero {
+      min-height: 92vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 6rem 5vw 4rem; position: relative;
+    }
+    .hero-glow {
+      position: absolute; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%,-55%); pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.2);
+      color: var(--accent); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.5rem; animation: blink 1.4s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.5rem; animation: fadeUp 0.6s 0.1s ease both; }
+    h1 em { font-style: normal; color: var(--accent); }
+    h1 .strike { position: relative; color: var(--muted); }
+    h1 .strike::after { content: ''; position: absolute; left: 0; top: 55%; width: 100%; height: 3px; background: var(--accent2); }
+    .hero p { max-width: 560px; color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin: 0 auto 2.5rem; animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.6s 0.3s ease both; }
+    .btn-primary { background: var(--accent); color: #000; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.85rem; padding: 14px 28px; border-radius: 6px; text-decoration: none; letter-spacing: 0.04em; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 0 30px rgba(0,229,255,0.25); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,229,255,0.4); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; padding: 14px 28px; border-radius: 6px; text-decoration: none; letter-spacing: 0.04em; transition: border-color 0.2s, color 0.2s; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .stats { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); padding: 1.5rem 5vw; display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Space Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .section { padding: 6rem 5vw; }
+    .section-tag { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.75rem; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 3rem; }
+    .section-title span { color: var(--accent); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .review-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+    .review-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .card-img { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: linear-gradient(135deg, #0f0f20, #1a1a30); border-bottom: 1px solid var(--border); }
+    .card-body { padding: 1.4rem; }
+    .card-category { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent2); margin-bottom: 0.5rem; }
+    .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3; }
+    .card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+    .card-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 1rem; }
+    .stars { color: #ffd700; font-size: 0.85rem; }
+    .rating-num { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+    .card-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 0.82rem; font-weight: 700; text-decoration: none; letter-spacing: 0.04em; transition: gap 0.2s; }
+    .card-link:hover { gap: 10px; }
+    .picks-section { background: var(--surface); }
+    .picks-list { display: flex; flex-direction: column; gap: 1rem; max-width: 800px; }
+    .pick-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1.5rem; transition: border-color 0.2s; text-decoration: none; color: inherit; }
+    .pick-item:hover { border-color: var(--accent); }
+    .pick-rank { font-family: 'Space Mono', monospace; font-size: 1.4rem; font-weight: 700; color: var(--border); min-width: 2.5rem; }
+    .pick-item:nth-child(1) .pick-rank { color: #ffd700; }
+    .pick-item:nth-child(2) .pick-rank { color: #c0c0c0; }
+    .pick-item:nth-child(3) .pick-rank { color: #cd7f32; }
+    .pick-info { flex: 1; }
+    .pick-name { font-weight: 700; margin-bottom: 0.3rem; }
+    .pick-note { font-size: 0.82rem; color: var(--muted); }
+    .pick-price { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--accent); white-space: nowrap; }
+    .pick-arrow { color: var(--muted); font-size: 1.2rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+    .about-features { display: flex; flex-direction: column; gap: 1rem; }
+    .feature { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.4rem; display: flex; gap: 1rem; align-items: flex-start; }
+    .feature-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .feature-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .feature-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .newsletter { background: linear-gradient(135deg, #0d1a2e, #0a0a1a); border: 1px solid rgba(0,229,255,0.15); border-radius: 16px; padding: 4rem; text-align: center; margin: 0 5vw 6rem; position: relative; overflow: hidden; }
+    .newsletter::before { content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%); width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%); pointer-events: none; }
+    .newsletter h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .newsletter p { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+    .newsletter-form { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-form input { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 12px 20px; font-family: 'Syne', sans-serif; font-size: 0.9rem; width: 300px; outline: none; transition: border-color 0.2s; }
+    .newsletter-form input:focus { border-color: var(--accent); }
+    .newsletter-form input::placeholder { color: var(--muted); }
+    .newsletter-form button { background: var(--accent); color: #000; border: none; cursor: pointer; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.82rem; padding: 12px 24px; border-radius: 6px; letter-spacing: 0.04em; transition: transform 0.15s, box-shadow 0.15s; }
+    .newsletter-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,229,255,0.25); }
+    footer { border-top: 1px solid var(--border); padding: 3rem 5vw; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem; }
+    .footer-brand .logo { display: block; margin-bottom: 0.5rem; }
+    .footer-brand p { font-size: 0.8rem; color: var(--muted); max-width: 280px; line-height: 1.6; }
+    .footer-links h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 1rem; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links ul a { color: var(--text); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links ul a:hover { color: var(--accent); }
+    .footer-bottom { border-top: 1px solid var(--border); padding: 1.5rem 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
+    .affiliate-notice { font-size: 0.75rem; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 1rem; max-width: 520px; line-height: 1.5; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 900px; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .form-group input, .form-group textarea { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 12px 16px; font-family: 'Syne', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contact-icon { font-size: 1.2rem; margin-top: 2px; }
+    .contact-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.2rem; }
+    .contact-value { font-size: 0.9rem; }
+    .prose h2 { font-size: 1.3rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    .prose p { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 1rem; }
+    .page { display: none; }
+    .page.active { display: block; }
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .stats { gap: 2rem; }
+      .newsletter { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Tech<span>Pulse</span></div>
+    <ul>
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('reviews')">Reviews</a></li>
+      <li><a href="#" onclick="showPage('picks')">Best Picks</a></li>
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('contact')" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <div id="home" class="page active">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-badge">Independent Tech Reviews</div>
+      <h1>Stop <span class="strike">guessing</span><br>start buying <em>smart</em></h1>
+      <p>Honest, in-depth gadget reviews with no fluff. We research, test, and compare so you can spend your money wisely.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="showPage('reviews')">Read Reviews →</a>
+        <a href="#" class="btn-ghost" onclick="showPage('picks')">Best Picks 2025</a>
+      </div>
+    </section>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Products Reviewed</div></div>
+      <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Monthly Readers</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Independent</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Avg. Helpfulness</div></div>
+    </div>
+    <section class="section">
+      <div class="section-tag">// Latest</div>
+      <div class="section-title">Featured <span>Reviews</span></div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="card-img">🎧</div>
+          <div class="card-body">
+            <div class="card-category">Audio</div>
+            <div class="card-title">Sony WH-1000XM5 Noise-Cancelling Headphones</div>
+            <div class="card-desc">Industry-leading ANC, 30-hour battery, and buttery-soft ear pads. The gold standard for over-ear headphones in 2025.</div>
+            <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8 / 5</span></div>
+            <a class="card-link" href="#" onclick="showPage('reviews')">Full Review →</a>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="card-img">📱</div>
+          <div class="card-body">
+            <div class="card-category">Smartphones</div>
+            <div class="card-title">Google Pixel 9 Pro – Best Camera Under $1000?</div>
+            <div class="card-desc">Google's computational photography remains unmatched. We tested it for 30 days across every lighting condition imaginable.</div>
+            <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-num">4.7 / 5</span></div>
+            <a class="card-link" href="#" onclick="showPage('reviews')">Full Review →</a>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="card-img">💻</div>
+          <div class="card-body">
+            <div class="card-category">Laptops</div>
+            <div class="card-title">ASUS ZenBook 14 OLED – Stunning Display, Slim Price</div>
+            <div class="card-desc">A 2.8K OLED panel, Intel Core Ultra chip, and sub-1.4kg chassis. A rare midrange win for creators on a budget.</div>
+            <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.5 / 5</span></div>
+            <a class="card-link" href="#" onclick="showPage('reviews')">Full Review →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section picks-section">
+      <div class="section-tag">// Curated</div>
+      <div class="section-title">Top Picks <span>This Month</span></div>
+      <div class="picks-list">
+        <a class="pick-item" href="#"><div class="pick-rank">#1</div><div class="pick-info"><div class="pick-name">Anker 737 Power Bank (PowerCore 26K)</div><div class="pick-note">Best portable charger for travelers & power users</div></div><div class="pick-price">~$79</div><div class="pick-arrow">›</div></a>
+        <a class="pick-item" href="#"><div class="pick-rank">#2</div><div class="pick-info"><div class="pick-name">Logitech MX Master 3S Mouse</div><div class="pick-note">Best productivity mouse for heavy desktop users</div></div><div class="pick-price">~$99</div><div class="pick-arrow">›</div></a>
+        <a class="pick-item" href="#"><div class="pick-rank">#3</div><div class="pick-info"><div class="pick-name">Amazon Echo Dot (5th Gen)</div><div class="pick-note">Best budget smart speaker for every room</div></div><div class="pick-price">~$49</div><div class="pick-arrow">›</div></a>
+        <a class="pick-item" href="#"><div class="pick-rank">#4</div><div class="pick-info"><div class="pick-name">Samsung T7 Portable SSD (1TB)</div><div class="pick-note">Fastest portable storage for creators & students</div></div><div class="pick-price">~$89</div><div class="pick-arrow">›</div></a>
+      </div>
+    </section>
+    <div class="newsletter">
+      <h2>Get the <span style="color:var(--accent)">best deals</span> first</h2>
+      <p>Weekly roundups of price drops, new reviews, and gadget deals — no spam, ever.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="your@email.com" />
+        <button type="button">Subscribe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div id="reviews" class="page">
+    <section class="section">
+      <div class="section-tag">// All Reviews</div>
+      <div class="section-title">Honest <span>Reviews</span></div>
+      <div class="reviews-grid">
+        <div class="review-card"><div class="card-img">🎧</div><div class="card-body"><div class="card-category">Audio</div><div class="card-title">Sony WH-1000XM5</div><div class="card-desc">The best noise-cancelling headphones money can buy in 2025. Reviewed after 6 weeks of daily use.</div><div class="card-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8 / 5</span></div><a class="card-link" href="#">Read Review →</a></div></div>
+        <div class="review-card"><div class="card-img">📱</div><div class="card-body"><div class="card-category">Smartphones</div><div class="card-title">Google Pixel 9 Pro</div><div class="card-desc">Computational photography king. 30-day real-world camera test with sample shots in every condition.</div><div class="card-rating"><span class="stars">★★★★★</span><span class="rating-num">4.7 / 5</span></div><a class="card-link" href="#">Read Review →</a></div></div>
+        <div class="review-card"><div class="card-img">💻</div><div class="card-body"><div class="card-category">Laptops</div><div class="card-title">ASUS ZenBook 14 OLED</div><div class="card-desc">Stunning OLED screen at a price that doesn't hurt. Benchmarked against MacBook Air and Dell XPS 13.</div><div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.5 / 5</span></div><a class="card-link" href="#">Read Review →</a></div></div>
+        <div class="review-card"><div class="card-img">⌚</div><div class="card-body"><div class="card-category">Wearables</div><div class="card-title">Apple Watch Series 10</div><div class="card-desc">Thinner, brighter, faster. Is it worth upgrading from Series 8? We answer that definitively.</div><div class="card-rating"><span class="stars">★★★★★</span><span class="rating-num">4.6 / 5</span></div><a class="card-link" href="#">Read Review →</a></div></div>
+        <div class="review-card"><div class="card-img">🖥️</div><div class="card-body"><div class="card-category">Monitors</div><div class="card-title">LG 27" UltraGear 4K OLED</div><div class="card-desc">Gaming-grade refresh rates meets studio-accurate colour. The all-in-one monitor that replaced two screens.</div><div class="card-rating"><span class="stars">★★★★★</span><span class="rating-num">4.9 / 5</span></div><a class="card-link" href="#">Read Review →</a></div></div>
+        <div class="review-card"><div class="card-img">🔌</div><div class="card-body"><div class="card-category">Accessories</div><div class="card-title">Anker 737 Power Bank</div><div class="card-desc">26,800mAh that charges a MacBook Pro twice. Tested on a 14-hour international flight.</div><div class="card-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8 / 5</span></div><a class="card-link" href="#">Read Review →</a></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PICKS -->
+  <div id="picks" class="page">
+    <section class="section">
+      <div class="section-tag">// Curated Lists</div>
+      <div class="section-title">Best Picks <span>2025</span></div>
+      <div class="picks-list">
+        <a class="pick-item" href="#"><div class="pick-rank">#1</div><div class="pick-info"><div class="pick-name">Anker 737 Power Bank (PowerCore 26K)</div><div class="pick-note">Best portable charger overall</div></div><div class="pick-price">~$79</div><div class="pick-arrow">›</div></a>
+        <a class="pick-item" href="#"><div class="pick-rank">#2</div><div class="pick-info"><div class="pick-name">Logitech MX Master 3S</div><div class="pick-note">Best productivity mouse</div></div><div class="pick-price">~$99</div><div class="pick-arrow">›</div></a>
+        <a class="pick-item" href="#"><div class="pick-rank">#3</div><div class="pick-info"><div class="pick-name">Amazon Echo Dot 5th Gen</div><div class="pick-note">Best budget smart speaker</div></div><div class="pick-price">~$49</div><div class="pick-arrow">›</div></a>
+        <a class="pick-item" href="#"><div class="pick-rank">#4</div><div class="pick-info"><div class="pick-name">Samsung T7 SSD 1TB</div><div class="pick-note">Best portable storage</div></div><div class="pick-price">~$89</div><div class="pick-arrow">›</div></a>
+        <a class="pick-item" href="#"><div class="pick-rank">#5</div><div class="pick-info"><div class="pick-name">Sony WH-1000XM5</div><div class="pick-note">Best noise-cancelling headphones</div></div><div class="pick-price">~$279</div><div class="pick-arrow">›</div></a>
+        <a class="pick-item" href="#"><div class="pick-rank">#6</div><div class="pick-info"><div class="pick-name">Keychron K2 Wireless Keyboard</div><div class="pick-note">Best mechanical keyboard under $100</div></div><div class="pick-price">~$85</div><div class="pick-arrow">›</div></a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="page">
+    <section class="section">
+      <div class="section-tag">// About Us</div>
+      <div class="section-title">Why <span>TechPulse?</span></div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>TechPulse was created out of frustration with tech review sites that bury sponsored content, use affiliate links without disclosure, or rush out reviews before properly testing a product.</p>
+          <p>We are an independent publication. Every product reviewed on this site is tested for a minimum of two weeks before we publish a word. We only recommend products we would buy with our own money.</p>
+          <p>Where we link to products on Amazon, we may earn a small commission at no extra cost to you. This helps keep the site free and independent.</p>
+        </div>
+        <div class="about-features">
+          <div class="feature"><div class="feature-icon">🔍</div><div><div class="feature-title">Rigorous Testing</div><div class="feature-desc">Every product is put through real-world use before we write a single word.</div></div></div>
+          <div class="feature"><div class="feature-icon">💬</div><div><div class="feature-title">No Paid Reviews</div><div class="feature-desc">We never accept payment from brands to influence our editorial opinions.</div></div></div>
+          <div class="feature"><div class="feature-icon">🔗</div><div><div class="feature-title">Affiliate Transparency</div><div class="feature-desc">We clearly disclose all affiliate relationships. Your trust means everything.</div></div></div>
+          <div class="feature"><div class="feature-icon">📬</div><div><div class="feature-title">Reader-First</div><div class="feature-desc">Questions? Disagreements? We read and respond to every email.</div></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="page">
+    <section class="section">
+      <div class="section-tag">// Get In Touch</div>
+      <div class="section-title">Contact <span>Us</span></div>
+      <div class="contact-grid">
+        <div class="contact-form">
+          <div class="form-group"><label>Name</label><input type="text" placeholder="Your name" /></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" /></div>
+          <div class="form-group"><label>Subject</label><input type="text" placeholder="What's this about?" /></div>
+          <div class="form-group"><label>Message</label><textarea rows="5" placeholder="Your message..."></textarea></div>
+          <button class="btn-primary" type="button" style="width:fit-content">Send Message →</button>
+        </div>
+        <div class="contact-info">
+          <div class="contact-item"><div class="contact-icon">📧</div><div><div class="contact-label">Email</div><div class="contact-value">hello@techpulse.com</div></div></div>
+          <div class="contact-item"><div class="contact-icon">🐦</div><div><div class="contact-label">Twitter / X</div><div class="contact-value">@TechPulseReview</div></div></div>
+          <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-label">Based In</div><div class="contact-value">Ambattur, Tamil Nadu, India</div></div></div>
+          <div class="contact-item"><div class="contact-icon">⏱️</div><div><div class="contact-label">Response Time</div><div class="contact-value">Usually within 24–48 hours</div></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRIVACY -->
+  <div id="privacy" class="page">
+    <div class="prose section" style="max-width:720px">
+      <div class="section-tag">// Legal</div>
+      <div class="section-title">Privacy <span>Policy</span></div>
+      <p><strong>Last updated:</strong> March 2025</p>
+      <h2>Information We Collect</h2>
+      <p>TechPulse may collect basic analytics data (page views, device type, country) via privacy-respecting tools. We do not collect personally identifiable information unless you voluntarily submit it via our contact form or newsletter signup.</p>
+      <h2>Cookies</h2>
+      <p>We may use cookies to improve your browsing experience and measure site traffic. You can disable cookies in your browser settings at any time.</p>
+      <h2>Third-Party Links</h2>
+      <p>Our site contains links to Amazon and other third-party websites. We are not responsible for the privacy practices of those sites. We encourage you to read their privacy policies.</p>
+      <h2>Affiliate Disclosure</h2>
+      <p>TechPulse is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate, we earn from qualifying purchases.</p>
+      <h2>Contact</h2>
+      <p>For any privacy-related queries, contact us at hello@techpulse.com.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <span class="logo">Tech<span>Pulse</span></span>
+      <p>Independent gadget reviews and tech picks. No fluff, no paid opinions — just honest advice.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('reviews')">Reviews</a></li>
+        <li><a href="#" onclick="showPage('picks')">Best Picks</a></li>
+        <li><a href="#" onclick="showPage('about')">About</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('privacy')">Privacy Policy</a></li>
+        <li><a href="#" onclick="showPage('privacy')">Affiliate Disclosure</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2025 TechPulse. All rights reserved.</p>
+    <div class="affiliate-notice">
+      <strong>Affiliate Disclosure:</strong> TechPulse participates in the Amazon Associates Program. We earn from qualifying purchases at no extra cost to you.
+    </div>
+  </div>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) { el.classList.add('active'); window.scrollTo(0,0); }
+    }
+  </script>
+</body>
+</html>
